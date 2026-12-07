@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Risk Predictor & Model Diagnostics</title>
+    <style>
+        body { font-family: system-ui, -apple-system, sans-serif; background: #f4f6f9; margin: 0; padding: 2rem; color: #1e293b; }
+        .container { max-width: 780px; margin: auto; background: #ffffff; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        h1 { margin-top: 0; font-size: 1.5rem; color: #0f172a; }
+        h2 { font-size: 1.15rem; margin-top: 2rem; border-top: 1px solid #e2e8f0; padding-top: 1.25rem; color: #0f172a; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; }
+        input { width: 100%; padding: 0.55rem; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; }
+        button { margin-top: 1.5rem; width: 100%; padding: 0.75rem; background: #2563eb; color: white; border: none; border-radius: 6px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+        button:hover { background: #1d4ed8; }
+        .result { margin-top: 1.5rem; padding: 1rem; border-radius: 8px; font-weight: 600; text-align: center; }
+        .pos { background: #fee2e2; color: #991b1b; }
+        .neg { background: #dcfce7; color: #166534; }
+        .chart-box { margin-top: 1rem; text-align: center; }
+        .chart-box img { max-width: 100%; border-radius: 8px; border: 1px solid #e2e8f0; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Diabetes Risk Prediction (Random Forest)</h1>
+    <form action="/predict" method="POST">
+        <div class="grid">
+            <div><label>Pregnancies</label><input type="number" step="1" name="Pregnancies" value="2" required></div>
+            <div><label>Glucose (mg/dL)</label><input type="number" step="any" name="Glucose" value="120" required></div>
+            <div><label>Blood Pressure (mm Hg)</label><input type="number" step="any" name="BloodPressure" value="72" required></div>
+            <div><label>Skin Thickness (mm)</label><input type="number" step="any" name="SkinThickness" value="23" required></div>
+            <div><label>Insulin (mu U/ml)</label><input type="number" step="any" name="Insulin" value="125" required></div>
+            <div><label>BMI (kg/m²)</label><input type="number" step="any" name="BMI" value="32.0" required></div>
+            <div><label>Diabetes Pedigree Function</label><input type="number" step="any" name="DiabetesPedigreeFunction" value="0.47" required></div>
+            <div><label>Age (years)</label><input type="number" step="1" name="Age" value="33" required></div>
+        </div>
+        <button type="submit">Predict Diabetes Risk</button>
+    </form>
+    {% if prediction_text %}
+        <div class="result {{ 'pos' if is_positive else 'neg' }}">{{ prediction_text }}</div>
+    {% endif %}
+
+    <h2>Model Diagnostics &amp; Feature Importance</h2>
+    <div class="chart-box">
+        <img src="data:image/png;base64,{{ chart_b64 }}" alt="Feature Importance and ROC Curve">
+    </div>
+</div>
+</body>
+</html>
